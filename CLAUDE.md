@@ -1,5 +1,7 @@
 # 项目说明
 
+这是一个test分支
+
 ## 项目概述
 
 这是一个**家教平台**项目，采用微服务架构，包含前后端分离的开发模式。
@@ -7,6 +9,7 @@
 ## 技术栈
 
 ### 前端 (Vue 3)
+
 - **框架**: Vue 3 + Vite
 - **UI**: Element Plus
 - **状态管理**: Pinia
@@ -18,11 +21,13 @@
 ### 后端微服务
 
 #### Node.js/Express 服务
+
 - **auth-service** (3001): 用户认证服务 (JWT, bcrypt)
 - **business-service** (3002): 核心业务服务 (简历管理、图片上传)
 - **payment-service** (3004): 支付服务
 
 #### Python/FastAPI 服务
+
 - **word-export-service** (3005): Word 简历导出服务
   - **技术栈**: FastAPI + docxtpl + python-docx + Pillow
   - **功能**: 生成包含教师照片和案例图片的 Word 简历
@@ -30,6 +35,7 @@
   - **特性**: 智能图片尺寸计算、支持最多9张案例图片
 
 ### 数据库
+
 - **PostgreSQL**: 端口 5432
 - **数据库**: tutor_db
 
@@ -86,8 +92,8 @@
 
 项目使用 `.claude/skills/` 目录管理可复用工具：
 
-| Skill | 说明 |
-|-------|------|
+| Skill      | 说明                      |
+| ---------- | ------------------------- |
 | db-manager | PostgreSQL 数据库管理工具 |
 
 ### 数据库管理
@@ -111,6 +117,7 @@ python .claude/skills/scripts/db_manager.py query "SELECT * FROM users"
 ## 启动命令
 
 ### 前置条件
+
 1. 启动 PostgreSQL 数据库
 2. 确保端口 3001, 3002, 3004, 3005, 5173 未被占用
 
@@ -144,16 +151,19 @@ cd backend/services/word-export-service && python -m uvicorn app.main:app --host
 ## 开发规范
 
 ### 代码规范
+
 - 前端使用 ES Module (type: module)
 - 后端使用 ES Module (type: module)
 - Python 服务遵循 PEP 8 规范
 
 ### 认证与授权
+
 - 后端路由需添加认证中间件
 - 使用 JWT 进行用户身份验证
 - Token 存储在 localStorage
 
 ### 简历导出规范
+
 - **教师照片**: 通过模板占位符替换
 - **案例图片**: 每行1张，垂直排列
 - **图片尺寸**: 智能计算（竖版图片优先保证高度）
@@ -163,6 +173,7 @@ cd backend/services/word-export-service && python -m uvicorn app.main:app --host
 - **最多支持**: 每个案例9张图片
 
 ### 文件命名规范
+
 - 组件文件: PascalCase (如 `ImageCropper.vue`)
 - 工具文件: camelCase (如 `http.js`)
 - 样式文件: kebab-case (如 `main.css`)
@@ -184,16 +195,19 @@ cd backend/services/word-export-service && python -m uvicorn app.main:app --host
 ## 常见问题
 
 ### Word 导出功能不工作
+
 1. 检查 word-export-service 是否启动 (3005端口)
 2. 检查模板文件是否存在: `backend/services/word-export-service/templates/template_final.docx`
 3. 检查上传目录: `backend/services/business-service/uploads/`
 
 ### 图片上传失败
+
 1. 检查 business-service 是否启动 (3002端口)
 2. 检查 uploads 目录权限
 3. 检查图片大小（限制10MB）
 
 ### 数据库连接失败
+
 1. 确认 PostgreSQL 服务已启动
 2. 检查端口 5432 是否被占用
 3. 检查数据库配置: 数据库名 tutor_db
@@ -201,11 +215,13 @@ cd backend/services/word-export-service && python -m uvicorn app.main:app --host
 ## 项目维护
 
 ### 临时文件清理
+
 - 测试文件: `backend/services/business-service/test_*.docx`
 - 日志文件: `*.log`
 - 临时文件: `temp_*`, `*.tmp`, `*.bak`
 
 ### 依赖更新
+
 - 前端: `cd frontend && npm update`
 - 后端 Node.js: `cd backend/services/<service> && npm update`
 - Python: `pip install --upgrade -r requirements.txt`
