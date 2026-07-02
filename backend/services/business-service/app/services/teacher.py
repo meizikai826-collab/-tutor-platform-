@@ -415,3 +415,13 @@ class TeacherService:
             keyword=keyword,
             is_active=True,
         )
+
+    async def delete_resume(self, user_id: int) -> bool:
+        """删除教师简历"""
+        resume = await self.get_teacher_by_user_id(user_id)
+        if not resume:
+            return False
+
+        await self.db.delete(resume)
+        await self.db.commit()
+        return True

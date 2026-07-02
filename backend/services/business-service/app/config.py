@@ -29,6 +29,7 @@ class Settings(BaseSettings):
 
     # 外部服务
     word_export_url: str = "http://localhost:3005"
+    word_export_port: int = 3005
 
     class Config:
         env_file = ".env"
