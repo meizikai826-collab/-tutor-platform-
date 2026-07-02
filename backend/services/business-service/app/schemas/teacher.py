@@ -281,3 +281,21 @@ class TeacherVerifyResponse(BaseModel):
     """教师认证响应"""
     is_verified: bool
     message: str
+
+
+# ============ 上传相关 ============
+
+class UploadedFileResponse(BaseModel):
+    """上传文件响应"""
+    id: int
+    resume_id: Optional[int] = None
+    user_id: int
+    file_type: str
+    original_name: str
+    stored_name: str
+    file_path: str
+    file_size: int
+    mime_type: Optional[str] = None
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)

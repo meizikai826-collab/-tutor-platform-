@@ -3,8 +3,10 @@ Resume Routes
 简历管理 API 路由
 """
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 import httpx
+import io
 
 from app.database import get_db
 from app.dependencies import get_current_teacher, CurrentUser
@@ -207,11 +209,12 @@ async def export_resume(
             )
             response.raise_for_status()
 
-            # 返回文件
-            return response.content, 200, {
-                "Content-Type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                "Content-Disposition": f"attachment; filename*=UTF-8''{resume_data['name']}_简历.docx"
-            }
+            # 返回文件流
+            return StreamingResponse(
+                io.BytesIO(response.content),
+                media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                headers={"Content-Disposition": f"attachment; filename*=UTF-8''{resume_data['name']}_简历.docx"}
+            )
     except httpx.HTTPStatusError as e:
         raise HTTPException(
             status_code=e.response.status_code,
