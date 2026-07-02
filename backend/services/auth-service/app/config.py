@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     debug: bool = True
 
     # 数据库配置
-    database_url: str = "postgresql+asyncpg://tutor_user:password@localhost:5432/tutor_db"
+    database_url: str = "postgresql+asyncpg://postgres:123456@localhost:5432/tutor_db"
 
     # JWT 配置
     secret_key: str = "your-super-secret-key-change-in-production"

@@ -15,10 +15,10 @@ class Settings(BaseSettings):
     debug: bool = False
 
     # 数据库配置
-    database_url: str = "postgresql+asyncpg://tutor_user:password@localhost:5432/tutor_db"
+    database_url: str = "postgresql+asyncpg://postgres:123456@localhost:5432/tutor_db"
 
     # JWT 配置
-    auth_service_secret_key: str = "your-secret-key-change-in-production"
+    auth_service_secret_key: str = "your-jwt-secret-key-here-123456"
 
     # 上传配置
     upload_dir: str = "uploads"
