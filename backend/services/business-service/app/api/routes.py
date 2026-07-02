@@ -3,7 +3,9 @@ API 路由
 """
 from fastapi import APIRouter
 
+from app.routers.teacher import router as teacher_router
+
 router = APIRouter()
 
-
-# 业务路由将在后续任务中实现
+# 教师相关路由
+router.include_router(teacher_router)
