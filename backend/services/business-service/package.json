@@ -1,0 +1,33 @@
+{
+  "name": "business-service",
+  "version": "1.0.0",
+  "description": "核心业务服务",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "axios": "^1.18.0",
+    "cors": "^2.8.5",
+    "docx": "^9.7.1",
+    "docxtemplater": "^2.1.5",
+    "docxtemplater-image-module": "^1.0.4",
+    "dotenv": "^16.0.0",
+    "express": "^4.18.0",
+    "helmet": "^7.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.2.0",
+    "pdfmake-node": "^0.2.32",
+    "pg": "^8.11.0",
+    "pizzip": "^3.2.0"
+  },
+  "devDependencies": {
+    "jest": "^29.5.0",
+    "nodemon": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
